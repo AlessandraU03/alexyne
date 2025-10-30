@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyauca – Películas y Series en Cartelera</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    🎬 Alexyne – Estrenos y Tráilers
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="media/trailer.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+    <div class="hero-text">
+      <h1>CHAINSAW MAN - THE MOVIE: REZE ARC</h1>
+      <p>Disfruta de los próximos estrenos de cine en Alexyne.</p>
+      <button class="btn" id="abrir-modal">Ver Tráiler</button>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2> En Cartelera</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="media/resource.jpg" alt="Pelicula 1">
+        <div class="card-title">Chainsaw Man</div>
+      </div>
+      <div class="card">
+        <img src="media/frankela.jpg" alt="Pelicula 2">
+        <div class="card-title">Soy Frankela</div>
+      </div>
+      <div class="card">
+        <img src="media/tel.jpg" alt="Pelicula 3">
+        <div class="card-title">El Telefono Negro</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Nyauca. Todos los derechos reservados. | Inspirado en el mundo del cine 🎞️
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="cerrar" id="cerrar-modal">&times;</span>
+      <video id="video-modal" controls>
+        <source src="media/trailer.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const abrir = document.getElementById('abrir-modal');
+    const cerrar = document.getElementById('cerrar-modal');
+    const video = document.getElementById('video-modal');
+
+    abrir.onclick = () => {
+      modal.style.display = 'flex';
+      video.currentTime = 0;
+      video.play();
+    };
+
+    cerrar.onclick = () => {
+      modal.style.display = 'none';
+      video();
+    };
+
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        video.pause();
+      }
+    };
+  </script>
+
+</body>
+</html>
